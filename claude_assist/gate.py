@@ -26,8 +26,8 @@ from typing import Any
 
 HA = "mcp__home-assistant__"
 
-# Changes to the configuration and to existing notes. Adding notes to Trilium
-# stays free, like Bernd's Trilium rules say.
+# Changes to the Home Assistant configuration. Tools of additional MCP servers
+# are not in the defaults; add them to the option if they need confirmation.
 DEFAULT_CONFIRM_TOOLS = [
     HA + "ha_config_set_*",
     HA + "ha_config_remove_*",
@@ -46,10 +46,6 @@ DEFAULT_CONFIRM_TOOLS = [
     HA + "ha_restart",
     HA + "ha_reload_core",
     HA + "ha_delete_file",
-    "mcp__trilium__set_note_content",
-    "mcp__trilium__edit_note_content",
-    "mcp__trilium__delete_note",
-    "mcp__trilium__delete_attribute",
 ]
 
 DEFAULT_APPROVAL_ACTIONS = [
@@ -59,7 +55,6 @@ DEFAULT_APPROVAL_ACTIONS = [
     HA + "ha_config_delete_*",
     HA + "ha_remove_*",
     HA + "ha_restart",
-    "mcp__trilium__delete_note",
 ]
 
 _PROXIES = {"ha_call_read_tool", "ha_call_write_tool", "ha_call_delete_tool"}
@@ -72,8 +67,20 @@ _YES = re.compile(
 )
 
 
+# A "no" anywhere in the message wins: "bitte nicht", "ja, nein, doch nicht",
+# "stimmt nicht", "ok, stopp". Better to ask once more than to run a change
+# the user did not want.
+_NO = re.compile(
+    r"\b(nein|nee|nö|noe|nicht|nichts|kein|keine|keinen|nie|niemals|stopp?|halt|"
+    r"abbrechen|abbruch|warte|moment|doch nicht|lieber nicht|"
+    r"no|nope|not|don'?t|do not|never|cancel|wait|hold on)\b",
+    re.IGNORECASE,
+)
+
+
 def is_affirmative(text: str) -> bool:
-    return bool(_YES.match(text or ""))
+    text = text or ""
+    return bool(_YES.match(text)) and not _NO.search(text)
 
 
 def _as_obj(value: Any) -> Any:

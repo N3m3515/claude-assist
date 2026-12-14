@@ -342,7 +342,7 @@ def build_system_prompt(
         "- Geräte schalten oder einstellen darfst du, soweit erlaubt, direkt, wenn der "
         "Nutzer darum bittet.",
         (
-            "- Änderungen an der Konfiguration und an bestehenden Notizen brauchen eine "
+            "- Änderungen an der Konfiguration (und weitere, die der Besitzer festlegt) brauchen eine "
             "Bestätigung, die das System technisch prüft. Rufe das Werkzeug mit den fertigen "
             "Angaben auf. Wird es mit 'Bestätigung erforderlich' blockiert, beschreibe kurz, "
             "was du tun willst, und frage. Stimmt der Nutzer in seiner nächsten Nachricht zu, "

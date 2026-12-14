@@ -23,8 +23,8 @@ configuration:
   confirm_changes:
     name: Änderungen im Chat bestätigen
     description: >-
-      Konfigurationsänderungen und das Ändern oder Löschen bestehender Notizen
-      werden erst ausgeführt, wenn der Nutzer in seiner nächsten Nachricht
+      Konfigurationsänderungen (und die Werkzeuge der Liste unten) werden erst
+      ausgeführt, wenn der Nutzer in seiner nächsten Nachricht
       zustimmt. Technisch erzwungen im Hook.
   confirm_tools:
     name: Bestätigungspflichtige Werkzeuge

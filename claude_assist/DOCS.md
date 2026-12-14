@@ -52,10 +52,14 @@ exactly those tools allowed for that turn. Default list:
 - `mcp__home-assistant__ha_restart`
 - `mcp__home-assistant__ha_reload_core`
 - `mcp__home-assistant__ha_delete_file`
-- `mcp__trilium__set_note_content`
-- `mcp__trilium__edit_note_content`
-- `mcp__trilium__delete_note`
-- `mcp__trilium__delete_attribute`
+
+A message that contains a "no" ("nein", "nicht", "stopp", "no", "don't" …)
+never counts as agreement, even if it starts with "ja" or "bitte".
+
+Tools of additional MCP servers are not in the default lists. If they need a
+confirmation or a phone approval, write the full list yourself (the defaults
+above plus, for example, `mcp__trilium__delete_note`). A list you set replaces
+the default list.
 
 **Phone approval**: set *Phone approval via* to one or more notify services
 (`notify.mobile_app_…`). Actions in *Actions that need phone approval* then
@@ -69,7 +73,6 @@ from voice satellites), `always` or `never`. Default list:
 - `mcp__home-assistant__ha_config_delete_*`
 - `mcp__home-assistant__ha_remove_*`
 - `mcp__home-assistant__ha_restart`
-- `mcp__trilium__delete_note`
 
 ## Safety
 
