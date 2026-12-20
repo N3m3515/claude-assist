@@ -1,0 +1,13 @@
+# Weekly update pull requests. They never change the add-on version in
+# claude_assist/config.yaml; a release still needs a version bump.
+# The Docker workflow builds and smoke-tests every pull request.
+version: 2
+updates:
+  # Actions in .github/workflows, all in one pull request.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
