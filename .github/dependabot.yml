@@ -11,3 +11,9 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+
+  # Python packages of the image (claude_assist/requirements.txt).
+  - package-ecosystem: pip
+    directory: /claude_assist
+    schedule:
+      interval: weekly

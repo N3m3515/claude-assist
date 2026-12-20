@@ -4,7 +4,6 @@
 FROM python:3.14-slim-trixie
 
 ARG CLAUDE_CODE_VERSION=2.1.352
-ARG HA_MCP_VERSION=9.5.0
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -24,7 +23,9 @@ RUN case "$(dpkg --print-architecture)" in \
     && rm -rf /tmp/package \
     && claude --version
 
-RUN pip install --no-cache-dir "ha-mcp==${HA_MCP_VERSION}" "aiohttp>=3.11,<4" "pyyaml>=6,<7" \
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt \
     && command -v ha-mcp
 
 ENV PYTHONUNBUFFERED=1 \
