@@ -87,7 +87,7 @@ a second container next to it: same image, same features. Without a
 
 | | Add-on | Standalone |
 |---|---|---|
-| Settings | Add-on configuration | `data/config.yaml` (written with explanations on first start) + `.env` |
+| Settings | Add-on configuration | `CLAUDE_ASSIST_<OPTION>` variables in the compose file and/or `data/config.yaml`, secrets in `.env` |
 | Home Assistant access | Supervisor | `HA_URL` + long-lived access token of an administrator |
 | Integration setup | discovered automatically | added manually (host, port 8099, key from the log) |
 | Claude token | `claude setup-token` on a computer | `claude setup-token` on a computer, or `docker compose run --rm -it claude-assist claude setup-token` on the Docker host |
@@ -109,10 +109,18 @@ troubleshooting: **[standalone/README.md](standalone/README.md)**.
 | Additional MCP servers | – | More MCP servers over HTTP (e.g. Trilium): `name`, `url`, `min_level` and the sign-in the server expects: `token` (Bearer), `username` + `password` (Basic) or `header_name` + `header_value` (e.g. `X-API-Key`). Details in [DOCS.md](claude_assist/DOCS.md#additional-mcp-servers). |
 | Confirm changes in the chat | on | Technical two-step confirmation for configuration changes. |
 | Tools that need confirmation | – | Empty = default list. Tool names, `*` as wildcard. |
+| Calls without confirmation | – | Exceptions as `tool:action`. Empty = read-only actions (`list`, `get` …) of the `ha_manage_*` tools. |
+| Confirmation waits (minutes) | `15` | How long a blocked change waits for "yes"; questions in between don't cancel it, a clear "no" does. `0` = next message only. |
+| "Yes" to Claude's question counts | on | A "yes" to Claude's question allows the change even if Claude asked before trying it (not for deleting or restarting). |
+| More words for "yes" | – | Extra words or phrases that count as agreement. |
 | Phone approval via | – | `notify.mobile_app_…` services. Empty = off. |
 | Phone approval for | `satellite` | `satellite`, `always` or `never`. |
 | Actions that need phone approval | – | Empty = default list. `lock.*`, `alarm_control_panel.alarm_disarm` or tool names. |
 | Approval timeout | `60` | Seconds to wait for "Allow" (15–300). |
+| Web access | `off` | `off`, `search` (web search) or `search_fetch` (search and open pages). See [DOCS.md](claude_assist/DOCS.md#web-access). |
+| Web access from level | `admin` | Lowest permission level with web access. |
+| Allowed domains for web pages | – | Only with `search_fetch`: domains Claude may open. Empty = any. |
+| Protection after web content | on | After web content, every change or switch needs a "yes" for that exact call; phone approvals apply to chat too. |
 
 ## Who may use it: permission levels
 
@@ -149,12 +157,15 @@ conservative:
   the level you chose (see above). By default only administrators can use it.
 - **Asks before changing things.** Before it creates, edits or deletes
   configuration, or restarts Home Assistant, Claude describes the change and
-  waits for your "yes" in the next message. Controlling devices happens
+  waits for your "yes" in the chat. Read-only calls run without asking. Controlling devices happens
   directly. With *Confirm changes in the chat* on (default), the `PreToolUse` hook enforces this.
 - **Phone approval**: sensitive actions can require an "Allow" tap
   in the companion app, by default for voice satellites only.
-- **Home Assistant tools only.** Claude Code's shell, file, web and sub-agent
-  tools are disabled. It only gets the ha-mcp tools.
+- **Only the tools it needs.** Claude Code's shell, file and sub-agent tools
+  are always disabled. Claude gets the ha-mcp tools, the additional MCP servers
+  you configured for the user's level and, only if you turn it on, web search
+  (and fetching pages). After web content, every action that changes something
+  needs your "yes" (*Protection after web content*).
 - **Not exposed.** The add-on's API is reachable only on the internal
   Supervisor network and requires a key. ha-mcp listens on localhost only.
 
