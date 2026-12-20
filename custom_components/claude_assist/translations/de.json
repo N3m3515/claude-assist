@@ -8,11 +8,23 @@
       },
       "user": {
         "title": "Claude Assist einrichten",
-        "description": "Die Werte stehen beim Start im Log des Add-ons 'Claude Assist' (Zeile 'Manuelle Einrichtung der Integration').",
+        "description": "Die Werte stehen im Log des Add-ons bzw. Containers 'Claude Assist', in der Zeile 'Integration einrichten: Host … · Port … · Schlüssel …'.",
         "data": {
           "host": "Host",
           "port": "Port",
           "api_key": "Schlüssel"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "description": "Host, Port und Schlüssel des Add-ons bzw. Containers 'Claude Assist', wie in der Zeile 'Integration einrichten: …' im Log. Schlüssel leer lassen, um den bisherigen zu behalten.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "api_key": "Schlüssel"
+        },
+        "data_description": {
+          "api_key": "Leer = bisherigen Schlüssel behalten."
         }
       }
     },
@@ -22,7 +34,8 @@
     },
     "abort": {
       "already_configured": "Claude Assist ist bereits eingerichtet.",
-      "single_instance_allowed": "Claude Assist ist bereits eingerichtet."
+      "single_instance_allowed": "Claude Assist ist bereits eingerichtet.",
+      "reconfigure_successful": "Die Verbindung wurde geändert."
     }
   },
   "options": {

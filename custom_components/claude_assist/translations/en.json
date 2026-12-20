@@ -8,11 +8,23 @@
       },
       "user": {
         "title": "Set up Claude Assist",
-        "description": "The values are printed in the log of the Claude Assist add-on when it starts (line 'Manuelle Einrichtung der Integration').",
+        "description": "The values are in the log of the Claude Assist add-on or container, in the line 'Integration einrichten: Host … · Port … · Schlüssel …'.",
         "data": {
           "host": "Host",
           "port": "Port",
           "api_key": "Key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "description": "Host, port and key of the Claude Assist add-on or container, as in the line 'Integration einrichten: …' of its log. Leave the key empty to keep the current one.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "api_key": "Key"
+        },
+        "data_description": {
+          "api_key": "Empty = keep the current key."
         }
       }
     },
@@ -22,7 +34,8 @@
     },
     "abort": {
       "already_configured": "Claude Assist is already set up.",
-      "single_instance_allowed": "Claude Assist is already set up."
+      "single_instance_allowed": "Claude Assist is already set up.",
+      "reconfigure_successful": "The connection was changed."
     }
   },
   "options": {
