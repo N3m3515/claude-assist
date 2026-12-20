@@ -3,8 +3,8 @@
 # Claude Code wird als offizielles glibc-Binary aus der npm-Registry geladen.
 FROM python:3.14-slim-trixie
 
-ARG CLAUDE_CODE_VERSION=2.1.337
-ARG HA_MCP_VERSION=9.4.0
+ARG CLAUDE_CODE_VERSION=2.1.352
+ARG HA_MCP_VERSION=9.5.0
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
