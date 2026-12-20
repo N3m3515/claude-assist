@@ -31,6 +31,7 @@ ENV PYTHONUNBUFFERED=1 \
     DISABLE_AUTOUPDATER=1 \
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
     HA_MCP_DISABLE_UPDATE_CHECK=1 \
+    FASTMCP_CHECK_FOR_UPDATES=off \
     IS_SANDBOX=1
 
 # Version shown in the start message and /health. The Supervisor passes the
