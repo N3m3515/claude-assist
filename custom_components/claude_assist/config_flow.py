@@ -19,6 +19,9 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 
@@ -134,6 +137,40 @@ class ClaudeAssistConfigFlow(ConfigFlow, domain=DOMAIN):
                         CONF_PORT, default=defaults.get(CONF_PORT, DEFAULT_PORT)
                     ): int,
                     vol.Required(CONF_API_KEY): str,
+                }
+            ),
+            errors=errors,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change host, port or key later (entry menu: Reconfigure)."""
+        entry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            data = {
+                CONF_HOST: user_input[CONF_HOST].strip(),
+                CONF_PORT: user_input[CONF_PORT],
+                # An empty key field keeps the current key.
+                CONF_API_KEY: (user_input.get(CONF_API_KEY) or "").strip()
+                or entry.data[CONF_API_KEY],
+            }
+            if error := await self._async_validate(data):
+                errors["base"] = error
+            else:
+                return self.async_update_reload_and_abort(entry, data_updates=data)
+
+        current = {**entry.data, **(user_input or {})}
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_HOST, default=current[CONF_HOST]): str,
+                    vol.Required(CONF_PORT, default=current[CONF_PORT]): int,
+                    vol.Optional(CONF_API_KEY): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    ),
                 }
             ),
             errors=errors,
