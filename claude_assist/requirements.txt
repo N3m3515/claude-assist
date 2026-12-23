@@ -1,0 +1,4 @@
+# Python packages of the image. Dependabot proposes updates weekly.
+ha-mcp==9.5.0
+aiohttp>=3.11,<4
+pyyaml>=6,<7

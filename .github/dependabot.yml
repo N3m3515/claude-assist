@@ -1,0 +1,33 @@
+# Weekly update pull requests. They never change the add-on version in
+# claude_assist/config.yaml; a release still needs a version bump.
+# The Docker workflow builds and smoke-tests every pull request.
+version: 2
+updates:
+  # Actions in .github/workflows, all in one pull request.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Python packages of the image (claude_assist/requirements.txt).
+  - package-ecosystem: pip
+    directory: /claude_assist
+    schedule:
+      interval: weekly
+    # Ranges such as aiohttp>=3.11,<4 already get the newest matching version
+    # on every build, so only propose a change when a version falls outside
+    # them (or for exact pins like ha-mcp).
+    versioning-strategy: increase-if-necessary
+
+  # Claude Code (claude_assist/claude-code/package.json only pins the version;
+  # the Dockerfile downloads the matching binary). It is released almost
+  # daily, so a version must be out for a week before it is proposed.
+  - package-ecosystem: npm
+    directory: /claude_assist/claude-code
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
